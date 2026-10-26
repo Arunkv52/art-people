@@ -31,9 +31,9 @@ export default function ContactIntro () {
         <article
           key={item.step}
           aria-labelledby='contact-title'
-          className='mx-auto grid min-h-[680px]  items-center gap-10 lg:grid-cols-[minmax(0,1fr)_600px] lg:gap-16 sticky top-10 bg-white px-30'
+          className='mx-auto grid min-h-170  items-center gap-10 lg:grid-cols-[minmax(0,1fr)_600px] lg:gap-16 sticky top-10 bg-white px-30'
         >
-          <div className='flex min-h-[520px] flex-col justify-between '>
+          <div className='flex min-h-130 flex-col justify-between '>
             <div>
               <span className='inline-flex rounded-lg bg-white px-3 py-2 text-sm font-extrabold uppercase'>
                 {item.step}

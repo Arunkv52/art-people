@@ -15,24 +15,7 @@ const socialLinks = [
   { label: 'Behance', href: 'https://behance.net' }
 ]
 
-function ArrowRightIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 24 24"
-      fill="none"
-      className="h-5 w-5"
-    >
-      <path
-        d="M4 12h15m-6-6 6 6-6 6"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  )
-}
+
 
 function SocialIcon({ name }: { name: string }) {
   if (name === 'Behance') {
@@ -75,7 +58,7 @@ export default function Footer() {
     <footer className="bg-white px-5 py-6 text-white sm:px-8 lg:px-10">
       <div className="mx-auto max-w-9xl bg-(--text-color1) rounded-xs p-10">
         {/* Top section */}
-        <div className="flex min-h-[220px] flex-col justify-between gap-10 pb-12 sm:flex-row">
+        <div className="flex min-h-55 flex-col justify-between gap-10 pb-12 sm:flex-row">
           <a
             href="/"
             aria-label="Go to homepage"

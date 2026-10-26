@@ -3,6 +3,7 @@ import Home from "../pages/Home"
 import Company from "../pages/Company"
 import Resources from "../pages/Resources"
 import Services from "../pages/Services"
+import Contact from '../pages/Contact'
 
 
 
@@ -16,6 +17,7 @@ const route = () => {
             <Route path="/company" element={<Company />}/>
             <Route path="/resources" element={<Resources />}/>
             <Route path="/services" element={<Services />}/>
+            <Route path="/contact" element={<Contact />} />
         </Routes>
        </BrowserRouter>
     </>

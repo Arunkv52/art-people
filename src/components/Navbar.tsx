@@ -17,7 +17,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className='w-full bg-white relative z-40 md:px-0 px-4'>
+      <nav className='w-full bg-white sticky top-0 z-50 md:px-0 px-4'>
         <div className='flex justify-between items-center max-w-7xl mx-auto py-3'>
           <div className='flex justify-start items-center gap-10'>
             {/* Logo */}
@@ -35,19 +35,17 @@ const Navbar = () => {
             </div>
           </div>
 
-          <div>
-            {/* Desktop Buttons */}
-            <div className='hidden md:flex items-center gap-2'>
-              <ButtonOutline text='View Pricing' />
-              <ButtonFill text='Talk to us' />
-            </div>
+          {/* Desktop Buttons */}
+          <div className='hidden md:flex items-center gap-2'>
+            <ButtonOutline text='View Pricing' />
+            <ButtonFill text='Talk to us' link='/contact' />
           </div>
 
           {/* Mobile Toggle */}
           <button
             type='button'
             onClick={() => setIsOpen(!isOpen)}
-            className='md:hidden text-3xl text-(--primary)'
+            className='md:hidden text-3xl text-primary'
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
           >
@@ -68,7 +66,7 @@ const Navbar = () => {
             <button
               type='button'
               onClick={() => setIsOpen(false)}
-              className='text-4xl text-(--primary)'
+              className='text-4xl text-primary'
               aria-label='Close menu'
             >
               <FaXmark />
@@ -93,7 +91,7 @@ const Navbar = () => {
 
             {/* CTA Panel */}
             <div className='mt-5 bg-emerald-50 rounded-xl p-6 sm:p-8 text-center'>
-              <h2 className='text-2xl sm:text-3xl font-bold text-(--primary) mb-5'>
+              <h2 className='text-2xl sm:text-3xl font-bold text-primary mb-5'>
                 PITCH US YOUR PROBLEM
               </h2>
 
@@ -102,7 +100,6 @@ const Navbar = () => {
                   <ButtonOutline
                     text='View pricing'
                     link='/pricing'
-                    className='w-full justify-center'
                   />
                 </div>
 
