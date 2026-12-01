@@ -58,7 +58,7 @@ type PlateCardProps = {
   item: (typeof cards)[number]
   index: number
   total: number
-  progress: MotionValue<number>
+  progress: any
   spacing: number
 }
 
@@ -138,7 +138,7 @@ export default function CardScroll() {
       className="relative"
       style={{ height: `${(cards.length + 1) * 100}vh` }}
     >
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div className="md:sticky top-0 md:h-screen overflow-hidden">
         <div className="absolute inset-x-0 top-[5%] z-0 flex flex-col items-center px-5 text-center">
           <h3 className="max-w-fit rounded-sm bg-blue-100 px-2 py-1 uppercase">
             Accounting for creatives

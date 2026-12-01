@@ -6,7 +6,7 @@ const Services = () => {
   return (
     <>
       <section className='w-full bg-(--text-color1) text-white'>
-        <div className='mx-auto max-w-7xl md:px-0 px-5 flex justify-between items-end gap-20 py-20'>
+        <div className='mx-auto max-w-7xl md:px-0 px-5 md:flex flex md:flex-row flex-col justify-between items-end gap-20 py-20'>
           <div className='mt-10'>
             <h3 className='bg-blue-100 max-w-fit py-1 px-2 rounded-sm uppercase'>
               OUR SERVICES

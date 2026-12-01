@@ -33,7 +33,7 @@ const Home = () => {
               {/* Svg icons */}
               <div className='md:absolute  md:top-60 top-80 md:right-60'>
                 <svg
-                  class='inner-svg'
+                  className='inner-svg'
                   width='313'
                   height='480'
                   viewBox='0 0 313 480'
@@ -396,8 +396,8 @@ const Home = () => {
 
         {/* 3 colums */}
         <section>
-          <div className='mx-auto max-w-7xl my-30 md:px-0 px-4 pt-20 pb-10'>
-            <div className='md:grid grid md:grid-cols-3 grid-cols-1 gap-15'>
+          <div className='mx-auto max-w-7xl md:my-30 my-0 md:px-0 px-4 pt-20 pb-10'>
+            <div className='md:grid grid md:grid-cols-3 grid-cols-1 md:gap-15 gap-5'>
               <div className='bg-red-50 max-w-full py-2 md:px-8 px-3'>
                 <h3 className='flex justify-start items-center gap-2 text-lg'>
                   <FaCheckCircle /> We speak your language
@@ -437,14 +437,12 @@ const Home = () => {
           <SectionVideo />
         </section>
 
-       
-
         {/* Contact Intro */}
         <section>
           <ContactIntro />
         </section>
 
-         {/* Before contact */}
+        {/* Before contact */}
         <section>
           <ContactBanner />
         </section>

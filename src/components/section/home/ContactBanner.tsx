@@ -3,7 +3,7 @@ import ButtonOutline from '@/components/ButtonOutline'
 const ContactBanner = () => {
   return (
     <>
-      <section className='w-full bg-(--text-color1) text-white min-h-screen'>
+      <section className='w-full bg-(--text-color1) text-white md:min-h-screen'>
         <div className='mx-auto max-w-4xl md:px-0 px-5'>
             <div className='relative top-0 left-30'>
                 <svg
@@ -60,7 +60,7 @@ const ContactBanner = () => {
           </svg>
             </div>
           <div className=' flex flex-col justify-center items-center'>
-            <h4 className='md:text-9xl text-7xl py-2 text-white uppercase text-center'>
+            <h4 className='md:text-9xl text-5xl py-2 text-white uppercase text-center'>
               Stop dreading your accounts
             </h4>
             <h4 className='uppercase md:text-lg text-2xl text-(--text-color2)'>
