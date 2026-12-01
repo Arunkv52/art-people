@@ -106,7 +106,7 @@ const Home = () => {
           <CardScroll />
         </section>
 
-        {/* Services */}
+        {/* work with */}
         <section>
           <Services />
         </section>

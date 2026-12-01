@@ -9,7 +9,7 @@ const Services = () => {
             <h3 className='bg-blue-100 max-w-fit py-1 px-2 rounded-sm uppercase'>
               HOW WE WORK
             </h3>
-            <h4 className='md:text-5xl text-7xl py-2 text-white uppercase max-w-2xl'>
+            <h4 className='md:text-5xl text-5xl py-2 text-white uppercase max-w-2xl'>
               FROM YOUR FIRST IDEA TO THE FINAL IMPACT.
             </h4>
             <h4 className='uppercase md:text-lg text-2xl text-(--text-color2)'>

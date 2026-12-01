@@ -1,10 +1,9 @@
 const navigationLinks = [
-  
   { label: 'About', href: '/#about' },
   { label: 'Work with', href: '/#work' },
   { label: 'Why Choose', href: '/#whychoose' },
   { label: 'Our Services', href: '/#services' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Contact', href: '/contact' }
 ]
 
 const socialLinks = [
@@ -17,13 +16,13 @@ function SocialIcon ({ name }: { name: string }) {
   if (name === 'Facebook') {
     return (
       <svg
-  aria-hidden="true"
-  viewBox="0 0 24 24"
-  fill="currentColor"
-  className="h-6 w-6"
->
-  <path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.098 4.388 23.093 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.93-1.956 1.885v2.266h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.098 24 12.073Z" />
-</svg>
+        aria-hidden='true'
+        viewBox='0 0 24 24'
+        fill='currentColor'
+        className='h-6 w-6'
+      >
+        <path d='M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.098 4.388 23.093 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.97h-1.513c-1.49 0-1.956.93-1.956 1.885v2.266h3.328l-.532 3.49h-2.796V24C19.612 23.093 24 18.098 24 12.073Z' />
+      </svg>
     )
   }
 
@@ -78,15 +77,12 @@ function SocialIcon ({ name }: { name: string }) {
 
 export default function Footer () {
   return (
-    <footer className='bg-white px-5 py-6 text-white sm:px-8 lg:px-10'>
-      <div className='mx-auto max-w-9xl bg-(--text-color1) rounded-xs p-10'>
-       
-
+    <footer className='bg-white  py-6 text-white md:px-10 '>
+      <div className='mx-auto max-w-7xl bg-(--text-color1) rounded-xs p-10'>
         <div className='border-t border-white/10' />
 
         {/* Links and social media */}
         <div className='grid gap-12 py-8 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr]'>
-          
           <div>
             <p className='text-lg font-semibold uppercase tracking-wide text-white/80'>
               Navigation
@@ -131,8 +127,10 @@ export default function Footer () {
           </div>
           <div className='max-w-md'>
             <p className='text-base leading-relaxed text-white/90'>
-              Art People brings creative ideas to life through impactful advertising, innovative design, and quality execution.  
-From streets to screens, we help your brand stand out, connect with audiences, and make a lasting impression.
+              Art People brings creative ideas to life through impactful
+              advertising, innovative design, and quality execution. From
+              streets to screens, we help your brand stand out, connect with
+              audiences, and make a lasting impression.
             </p>
           </div>
         </div>

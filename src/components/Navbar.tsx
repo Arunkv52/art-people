@@ -11,7 +11,8 @@ const MENU = [
   { name: 'About', link: '/#about' },
   { name: 'Work with', link: '/#work' },
   { name: 'Why Choose', link: '/#whychoose' },
-  { name: 'Our Services', link: '/#services' }
+  { name: 'Our Services', link: '/#services' },
+  {name : 'Contact', link: '/contact' }
 ]
 
 const Navbar = () => {
@@ -45,17 +46,33 @@ const Navbar = () => {
     }
   }, [isOpen])
 
+  // Close the mobile menu if the screen grows to desktop size
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setIsOpen(false)
+    }
+    mq.addEventListener('change', onChange)
+    return () => mq.removeEventListener('change', onChange)
+  }, [])
+
+  const close = () => setIsOpen(false)
+
   return (
     <>
-      <nav className='sticky top-0 z-50 w-full bg-white px-4 md:px-0'>
-        <div className='mx-auto flex max-w-7xl items-center justify-between py-3'>
-          <div className='flex items-center justify-start gap-10'>
-            {/* Logo */}
-            <Link to='/' onClick={() => setIsOpen(false)}>
-              <img src={Logo} alt='Art People Logo' className='w-37.5' />
+      {/* ───────── Top bar ───────── */}
+      <nav className='sticky top-0 z-50 w-full bg-white'>
+        <div className='mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 xl:px-0'>
+          <div className='flex items-center gap-10'>
+            <Link to='/' onClick={close} className='shrink-0'>
+              <img
+                src={Logo}
+                alt='Art People Logo'
+                className='w-32 sm:w-37.5'
+              />
             </Link>
 
-            {/* Desktop Menu */}
+            {/* Desktop menu */}
             <div className='hidden items-center gap-6 md:flex'>
               {MENU.map(item => (
                 <Link
@@ -69,72 +86,77 @@ const Navbar = () => {
             </div>
           </div>
 
-          {/* Desktop Button */}
+          {/* Desktop button */}
           <div className='hidden items-center gap-2 md:flex'>
             <ButtonFill text='Talk to us' link='/contact' />
           </div>
 
-          {/* Mobile Toggle */}
+          {/* Mobile toggle */}
           <button
             type='button'
             onClick={() => setIsOpen(prev => !prev)}
-            className='text-3xl text-primary md:hidden'
+            className='-mr-2 p-2 text-3xl text-primary md:hidden'
             aria-label={isOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isOpen}
+            aria-controls='mobile-menu'
           >
             {isOpen ? <FaXmark /> : <FaBars />}
           </button>
         </div>
       </nav>
 
-      {/* Mobile Full-Screen Menu */}
-      {isOpen && (
-        <div className='fixed inset-0 z-50 overflow-y-auto bg-white md:hidden'>
-          {/* Mobile Header */}
-          <div className='sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 bg-white px-6 py-4'>
-            <Link to='/' onClick={() => setIsOpen(false)}>
-              <img src={Logo} alt='Art People Logo' className='w-37.5' />
-            </Link>
+      {/* ───────── Mobile full-screen menu ─────────
+          Always mounted so it can animate; hidden from keyboard and
+          screen readers while closed. */}
+      <div
+        id='mobile-menu'
+        aria-hidden={!isOpen}
+        className={`fixed inset-0 z-60 flex h-dvh w-full flex-col bg-white transition-all duration-300 md:hidden ${
+          isOpen
+            ? 'visible translate-y-0 opacity-100'
+            : 'pointer-events-none invisible -translate-y-3 opacity-0'
+        }`}
+      >
+        {/* Header (same height as the top bar so the logo doesn't jump) */}
+        <div className='flex h-16 shrink-0 items-center justify-between border-b border-gray-200 px-4 sm:px-0'>
+          <Link to='/' onClick={close} className='shrink-0'>
+            <img
+              src={Logo}
+              alt='Art People Logo'
+              className='w-32 sm:w-37.5'
+            />
+          </Link>
 
-            <button
-              type='button'
-              onClick={() => setIsOpen(false)}
-              className='text-4xl text-primary'
-              aria-label='Close menu'
-            >
-              <FaXmark />
-            </button>
-          </div>
+          <button
+            type='button'
+            onClick={close}
+            className='-mr-2 p-2 text-3xl text-primary'
+            aria-label='Close menu'
+          >
+            <FaXmark />
+          </button>
+        </div>
 
-          {/* Mobile Links */}
-          <div className='px-6 py-6'>
-            <div className='flex flex-col gap-2'>
-              {MENU.map(item => (
-                <Link
-                  key={item.link}
-                  to={item.link}
-                  onClick={() => setIsOpen(false)}
-                  className='flex items-center justify-between border-b border-gray-100 py-3 text-lg'
-                >
-                  {item.name}
-                  <FaAngleRight className='text-gray-400' />
-                </Link>
-              ))}
-            </div>
-
-            {/* CTA Panel */}
-            <div className='mt-6 rounded-xl bg-emerald-50 p-6 text-center sm:p-8'>
-              <h2 className='mb-5 text-2xl font-bold text-primary sm:text-3xl'>
-                PITCH US YOUR PROBLEM
-              </h2>
-
-              <div onClick={() => setIsOpen(false)}>
-                <ButtonFill text='Talk to us' link='/contact' />
-              </div>
-            </div>
+        {/* Links (scrolls if the screen is short) */}
+        <div className='flex-1 overflow-y-auto px-4 py-4 sm:px-6'>
+          <div className='flex flex-col'>
+            {MENU.map(item => (
+              <Link
+                key={item.link}
+                to={item.link}
+                onClick={close}
+                className='flex items-center justify-between border-b border-gray-100 py-4 text-lg font-medium text-primary'
+              >
+                {item.name}
+                <FaAngleRight className='text-gray-400' />
+              </Link>
+            ))}
           </div>
         </div>
-      )}
+
+        {/* CTA pinned to the bottom, respects the iPhone home bar */}
+        
+      </div>
     </>
   )
 }
