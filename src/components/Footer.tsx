@@ -77,8 +77,8 @@ function SocialIcon ({ name }: { name: string }) {
 
 export default function Footer () {
   return (
-    <footer className='bg-white  py-6 text-white md:px-10 '>
-      <div className='mx-auto max-w-7xl bg-(--text-color1) rounded-xs p-10'>
+    <footer className='bg-white  py-6 text-white md:px-10 px-0'>
+      <div className='mx-auto max-w-7xl bg-(--text-color1) rounded-xs md:p-10 p-5'>
         <div className='border-t border-white/10' />
 
         {/* Links and social media */}

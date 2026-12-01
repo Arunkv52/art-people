@@ -11,8 +11,7 @@ const MENU = [
   { name: 'About', link: '/#about' },
   { name: 'Work with', link: '/#work' },
   { name: 'Why Choose', link: '/#whychoose' },
-  { name: 'Our Services', link: '/#services' },
-  {name : 'Contact', link: '/contact' }
+  { name: 'Our Services', link: '/#services' }
 ]
 
 const Navbar = () => {
@@ -118,7 +117,7 @@ const Navbar = () => {
         }`}
       >
         {/* Header (same height as the top bar so the logo doesn't jump) */}
-        <div className='flex h-16 shrink-0 items-center justify-between border-b border-gray-200 px-4 sm:px-0'>
+        <div className='flex h-16 shrink-0 items-center justify-between border-b border-gray-200 px-4 sm:px-6'>
           <Link to='/' onClick={close} className='shrink-0'>
             <img
               src={Logo}
@@ -138,7 +137,7 @@ const Navbar = () => {
         </div>
 
         {/* Links (scrolls if the screen is short) */}
-        <div className='flex-1 overflow-y-auto px-4 py-4 sm:px-6'>
+        <div className='flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6'>
           <div className='flex flex-col'>
             {MENU.map(item => (
               <Link
@@ -155,7 +154,17 @@ const Navbar = () => {
         </div>
 
         {/* CTA pinned to the bottom, respects the iPhone home bar */}
-        
+        <div className='shrink-0 px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:px-6'>
+          <div className='rounded-xl bg-emerald-50 p-5 text-left sm:p-8'>
+            <h2 className='mb-4 font-bold text-primary text-3xl'>
+              PITCH US YOUR PROBLEM
+            </h2>
+
+            <div onClick={close}>
+              <ButtonFill text='Talk to us' link='/contact' />
+            </div>
+          </div>
+        </div>
       </div>
     </>
   )
