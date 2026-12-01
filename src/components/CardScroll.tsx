@@ -4,33 +4,33 @@ import { useEffect, useRef, useState } from 'react'
 
 const cards = [
   {
-    title: 'Creative Freelancers',
-    description: 'Providing support and expertise to clients.',
+    title: 'LOCAL BUSINESSES',
+    description: 'Helping local businesses build visibility and attract more customers through creative advertising.',
     color: 'bg-pink-100'
   },
   {
-    title: 'Studios and Agencies',
-    description: 'Creating experiences that connect and inspire audiences.',
+    title: 'STARTUPS & BRANDS',
+    description: 'Giving growing brands the creative presence they need to stand out in the market.',
     color: 'bg-emerald-200'
   },
   {
-    title: 'Creative Collectives',
-    description: 'All-in-one support for creative launches.',
+    title: 'RETAIL & STORES',
+    description: 'Turning storefronts and retail spaces into attractive brand experiences.',
     color: 'bg-pink-300'
   },
   {
-    title: 'Production Houses',
-    description: 'Turning ideas into visuals that define brands.',
+    title: 'CORPORATE TEAMS',
+    description: 'Delivering professional branding and advertising solutions for business growth.',
     color: 'bg-emerald-50'
   },
   {
-    title: 'Creative Contractors',
-    description: 'Expertly advising long-term clients with strategy and leadership.',
+    title: 'EVENT ORGANIZERS',
+    description: 'Making events, promotions, and campaigns impossible to overlook.',
     color: 'bg-orange-50'
   },
   {
-    title: 'Media Businesses',
-    description: 'Guiding clients to their milestones through media management.',
+    title: 'AGENCIES & PARTNERS',
+    description: 'Bringing creative ideas to life with dependable advertising and production support.',
     color: 'bg-pink-200'
   }
 ]
@@ -141,11 +141,11 @@ export default function CardScroll() {
       <div className="md:sticky top-0 md:h-screen overflow-hidden">
         <div className="absolute inset-x-0 top-[5%] z-0 flex flex-col items-center px-5 text-center">
           <h3 className="max-w-fit rounded-sm bg-blue-100 px-2 py-1 uppercase">
-            Accounting for creatives
+            Who We Work With
           </h3>
 
           <h1 className="py-2 text-7xl uppercase text-(--text-color1) md:text-9xl">
-            Who it’s for
+            ADVERTISING FOR EVERY AMBITION
           </h1>
 
           <h2 className="text-2xl uppercase md:text-lg">

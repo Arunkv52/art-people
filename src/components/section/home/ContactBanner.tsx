@@ -61,13 +61,13 @@ const ContactBanner = () => {
             </div>
           <div className=' flex flex-col justify-center items-center'>
             <h4 className='md:text-9xl text-5xl py-2 text-white uppercase text-center'>
-              Stop dreading your accounts
+              Ready to Make Your Brand Stand Out?
             </h4>
-            <h4 className='uppercase md:text-lg text-2xl text-(--text-color2)'>
-              Bespoke accounting for creatives
+            <h4 className='uppercase md:text-lg text-2xl text-(--text-color2) text-center'>
+              Let's turn your next advertising idea into something people notice. <br /> Tell us what you need, and let's create the right visibility for your business.
             </h4>
             <div className='py-5'>
-              <ButtonOutline text='Stay with us' />
+              <ButtonOutline text='Start your project' link='/contact'/>
             </div>
           </div>
         </div>

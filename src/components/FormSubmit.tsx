@@ -172,9 +172,9 @@ const FormSubmit = () => {
                 <option value='' disabled>
                   Select a service
                 </option>
-                <option value='branding'>Branding</option>
-                <option value='consulting'>Consulting</option>
-                <option value='it-solutions'>IT solutions</option>
+                <option value='afflineadvertising'>Offline Advertising</option>
+                <option value='digitalexperience'>Digital Experience</option>
+                <option value='brandconsulting'>Brand Consulting</option>
                 <option value='other'>Something else</option>
               </select>
               {errors.service && (

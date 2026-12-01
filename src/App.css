@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
 
 :root{
-  --primary: #022561;
+  --primary: #0b2d66;
   --secondary : #1560AB;
   --white : #ffffff;
   --black : #000000;
@@ -64,4 +64,8 @@ h4 {
 .carousel-my-space {
     color: red;
     cursor: pointer;
+}
+
+.hero-img img {
+    width: 400px;
 }
